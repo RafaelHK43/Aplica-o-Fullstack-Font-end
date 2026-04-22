@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fcf8e3" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icons/icon-192.png" />
+
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+  <title>Biblioteca Digital CapBooks</title>
+</head>
+<body class="bg-lib-light">
+  <div class="container py-4">
+    <header class="text-center mb-5 pb-3 border-bottom border-warning">
+      <h1 class="mb-2 text-lib-primary display-4">CapBooks</h1>
+      <p class="text-muted lead">Sua Estante Digital Pessoal</p>
+    </header>
+
+    <div class="row g-4">
+      <aside class="col-md-4">
+        <section class="card shadow border-0 h-100">
+          <div class="card-body">
+            <h2 id="form-title" class="h4 mb-3 text-lib-primary">Adicionar Livro</h2>
+
+            <form id="entry-form">
+              <input type="hidden" id="entry-id" />
+
+              <div class="mb-3">
+                <label for="title" class="form-label">Título do Livro</label>
+                <input type="text" id="title" class="form-control" placeholder="Ex: Dom Casmurro" required />
+              </div>
+
+              <div class="mb-3">
+                <label for="description" class="form-label">Autor</label>
+                <input type="text" id="description" class="form-control" placeholder="Ex: Machado de Assis" required />
+              </div>
+
+              <div class="mb-3">
+                <label for="happenedAt" class="form-label">ISBN (opcional)</label>
+                <input type="text" id="happenedAt" class="form-control" placeholder="978-85-..." />
+              </div>
+
+              <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-lib-primary btn-lg">Cadastrar na Estante</button>
+                <button type="button" id="cancel-edit" class="btn btn-outline-secondary btn-sm hidden">Cancelar edição</button>
+              </div>
+            </form>
+
+            <p id="message" class="mt-3 mb-0 text-center"></p>
+          </div>
+        </section>
+      </aside>
+
+      <main class="col-md-8">
+        <section class="card shadow border-0">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom flex-wrap gap-2">
+              <h2 class="h4 mb-0 text-lib-primary">Meu Acervo</h2>
+              <button id="reload-btn" class="btn btn-sm btn-outline-warning text-dark">Atualizar Estante</button>
+            </div>
+
+            <div id="entries-list" class="bookshelf-display"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

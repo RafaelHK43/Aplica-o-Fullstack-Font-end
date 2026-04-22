@@ -1,0 +1,86 @@
+/* CapBooks - Estilo Biblioteca Digital
+   Foco em UX/UI Moderna e Responsividade 
+*/
+
+:root {
+  /* Paleta de Cores Inspirada em Bibliotecas Clássicas e Modernas */
+  --brand-primary: #1a237e;    /* Azul Indigo Profundo */
+  --brand-accent: #f5c71a;     /* Dourado do Ícone */
+  --bg-shelf: #fdfcf5;         /* Bege Papel Antigo */
+  --text-main: #2c3e50;
+  --text-muted: #7f8c8d;
+  --white: #ffffff;
+  
+  /* Sistema de Sombras e Transições */
+  --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+  --shadow-md: 0 10px 15px -3px rgba(0,0,0,0.1);
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Reset e Configurações Globais */
+body {
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: var(--text-main);
+  background-color: var(--bg-shelf);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Utilitários de Cor */
+.bg-lib-light { background-color: var(--bg-shelf); }
+.text-lib-primary { color: var(--brand-primary); font-weight: 700; }
+
+/* Botões Estilizados */
+.btn-lib-primary {
+  background-color: var(--brand-accent);
+  border: 2px solid transparent;
+  color: #1a1a1a;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  transition: var(--transition);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn-lib-primary:hover {
+  background-color: #dcb317;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(245, 199, 26, 0.3);
+}
+
+.btn-lib-primary:active {
+  transform: translateY(0);
+}
+
+/* Layout da Estante (Grid Responsivo) */
+.bookshelf-display {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  padding: 1rem 0;
+}
+
+/* Card do Livro (Entry Item) */
+.entry-item {
+  background: var(--white);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Detalhe lateral simulando a "lombada" do livro */
+.entry-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 4px;
+  background: var(--brand-accent);
+  opacity: 0;
+}
